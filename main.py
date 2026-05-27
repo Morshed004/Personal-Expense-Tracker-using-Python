@@ -10,3 +10,26 @@ def welcome():
     print("4. Remove Expense")
     print("5. Exit")
     print("------------------------")
+
+
+# Load File Data
+def load_file():
+    expenses = []
+
+    try:
+        with open(file_name, "r") as file:
+            for line in file:
+                category, amount = line.strip().split(",")
+
+                expenses.append({
+                    "category": category,
+                    "amount": float(amount)
+                })
+
+    except FileNotFoundError:
+        pass
+
+    except Exception as e:
+        print("Error:", e)
+
+
