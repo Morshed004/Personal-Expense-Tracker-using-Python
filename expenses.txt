@@ -1,1 +1,8 @@
-Game,100
+Game,100.0
+Food,250.5
+Transport,80.0
+Shopping,560.75
+Internet,120.0
+Medicine,300.0
+Books,150.25
+Coffee,90.0

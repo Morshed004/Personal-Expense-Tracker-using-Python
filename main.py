@@ -13,7 +13,7 @@ def welcome():
 
 
 # Load File Data
-def load_file():
+def load_expenses():
     expenses = []
 
     try:
@@ -31,6 +31,8 @@ def load_file():
 
     except Exception as e:
         print("Error:", e)
+    
+    return expenses
 
 
 def save_expenses(expenses):
@@ -45,6 +47,7 @@ def add_expenses(expenses):
         amount = float(input("Enter your amount: "))
         expenses.append({"category": category, "amount": amount})
         save_expenses(expenses)
+        print("Expenses added successfully.")
     
     except ValueError:
         print("Invaild Input")
@@ -59,7 +62,17 @@ def view_expenses(expenses):
     for expense in expenses:
         print(f"{i}. {expense["category"]} = {expense["amount"]}\n")
         i += 1
+
+
+def total_expenses(expenses):
+    total = 0
+    
+    for expense in expenses:
+        total += expense["amount"]
         
+    print(f"Your total expense is: {total}")
+
+
 def remove_expenses(expenses):
     if not expenses:
         print("\nThere is no expenses to remove")
@@ -80,3 +93,30 @@ def remove_expenses(expenses):
             
     except ValueError:
         print("Invaild Number!")
+        
+        
+        
+def main():
+    welcome()
+    expenses = load_expenses()
+    
+    while True:
+        choice = input("Choose: ")
+        
+        if choice == "1":
+            add_expenses(expenses)
+        elif choice == "2":
+            view_expenses(expenses)
+        elif choice == "3":
+            total_expenses(expenses)
+        elif choice == "4":
+            remove_expenses(expenses)
+        elif choice == "5":
+            print("Thank you to use our programe")
+            return
+        else: 
+            print("Invaild input!")
+            
+            
+            
+main()
