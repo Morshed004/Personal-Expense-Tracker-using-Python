@@ -33,3 +33,9 @@ def load_file():
         print("Error:", e)
 
 
+def save_expenses(expenses):
+    with open(file_name, "w") as file:
+        for expense in expenses:
+            file.write(f"{expense["category"]},{expense["amount"]}")
+            
+            
