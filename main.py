@@ -59,3 +59,24 @@ def view_expenses(expenses):
     for expense in expenses:
         print(f"{i}. {expense["category"]} = {expense["amount"]}\n")
         i += 1
+        
+def remove_expenses(expenses):
+    if not expenses:
+        print("\nThere is no expenses to remove")
+        return
+    view_expenses(expenses)
+    
+    try:
+        number = int(input("Enter your number: "))
+        
+        if number >= 1 and number <= len(expenses):
+            removed = expenses.pop(number -1)
+            save_expenses(expenses)
+            
+            print(f"REMOVED: {removed["category"]} - {removed["amount"]}")
+        
+        else:
+            print("Invaild Number \n")
+            
+    except ValueError:
+        print("Invaild Number!")
