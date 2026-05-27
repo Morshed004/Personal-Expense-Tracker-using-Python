@@ -39,3 +39,15 @@ def save_expenses(expenses):
             file.write(f"{expense["category"]},{expense["amount"]}")
             
             
+def add_expenses(expenses):
+    try:
+        category = input("Enter your category: ")
+        amount = float(input("Enter your amount: "))
+        expenses.append({"category": category, "amount": amount})
+        save_expenses(expenses)
+    
+    except ValueError:
+        print("Invaild Input")
+    except Exception as e:
+        print(e)
+        
