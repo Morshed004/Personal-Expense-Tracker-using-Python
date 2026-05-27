@@ -51,3 +51,11 @@ def add_expenses(expenses):
     except Exception as e:
         print(e)
         
+
+def view_expenses(expenses):
+    print("\nExpenses: ")
+    i = 1
+    
+    for expense in expenses:
+        print(f"{i}. {expense["category"]} = {expense["amount"]}\n")
+        i += 1
